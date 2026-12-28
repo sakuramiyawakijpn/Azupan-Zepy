@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Excellent Area</title>
+<meta name="description" content="Kumpulan video terbaik">
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0b0b0b;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 16px;
+}
+h1 {
+  color: #ffd700;
+  font-size: 32px;
+  margin: 10px 0;
+  letter-spacing: 1px;
+}
+.stats {
+  color: #ddd;
+  margin-bottom: 12px;
+}
+.iklan {
+  background: #1c1c1c;
+  border-radius: 10px;
+  padding: 18px;
+  margin: 16px 0;
+  color: #aaa;
+  font-weight: bold;
+}
+.search {
+  width: 100%;
+  padding: 16px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  margin: 10px 0;
+}
+select {
+  padding: 14px 24px;
+  border-radius: 30px;
+  font-size: 16px;
+  background: #fff;
+  border: none;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.btn {
+  background: #2a2a2a;
+  color: white;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+.card {
+  background: #181818;
+  border-radius: 14px;
+  padding: 14px;
+  overflow: hidden;
+}
+.thumb {
+  width: 100%;
+  height: 130px;
+  background: radial-gradient(circle, #333, #000);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+.card h3 {
+  margin: 6px 0;
+  font-size: 18px;
+}
+.footer {
+  margin-top: 25px;
+  color: #888;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<h1>MY EXCELLENT AREA</h1>
+
+<div class="stats">
+  👁 Total Views: <b id="views">0</b><br>
+  Total penonton dari seluruh dunia
+</div>
+
+<div class="iklan">IKLAN</div>
+
+<input class="search" id="search" placeholder="Cari video..." onkeyup="cariVideo()">
+
+<br>
+
+<select id="urutan" onchange="render()">
+  <option value="default">Urutan Default</option>
+  <option value="terbaru">Terbaru</option>
+  <option value="terpopuler">Terpopuler</option>
+</select>
+
+<div class="row">
+  <button class="btn" onclick="mode()">☀🌙 Mode</button>
+  <button class="btn" onclick="refresh()">🔄 REFRESH</button>
+</div>
+
+<div class="iklan">IKLAN - KLIK UNTUK DUKUNG KAMI</div>
+
+<div class="grid" id="daftar"></div>
+
+<div class="iklan">IKLAN</div>
+
+<div class="footer">
+  © 2026 My Excellent Area<br>
+  Dibuat untuk konten milikmu sendiri
+</div>
+
+<script>
+let videos = [
+  { judul: "Video 27 🔥", views: 1200, tanggal: 2 },
+  { judul: "Video 36 🔥", views: 2400, tanggal: 1 },
+  { judul: "Video 40", views: 900, tanggal: 3 },
+  { judul: "Video 41", views: 1500, tanggal: 4 }
+];
+
+let total = 45813;
+document.getElementById("views").innerText = total.toLocaleString();
+
+function render() {
+  let q = document.getElementById("search").value.toLowerCase();
+  let urut = document.getElementById("urutan").value;
+  let list = videos.filter(v => v.judul.toLowerCase().includes(q));
+
+  if (urut === "terpopuler") {
+    list.sort((a,b) => b.views - a.views);
+  } else if (urut === "terbaru") {
+    list.sort((a,b) => a.tanggal - b.tanggal);
+  }
+
+  let html = "";
+  list.forEach(v => {
+    html += `
+      <div class="card">
+        <div class="thumb">🎬</div>
+        <h3>${v.judul}</h3>
+        <small>${v.views.toLocaleString()} views</small>
+      </div>
+    `;
+  });
+
+  document.getElementById("daftar").innerHTML = html;
+}
+
+function cariVideo() {
+  render();
+}
+
+function refresh() {
+  location.reload();
+}
+
+function mode() {
+  let body = document.body;
+  if (body.style.background === "white") {
+    body.style.background = "#0b0b0b";
+    body.style.color = "#fff";
+  } else {
+    body.style.background = "#f2f2f2";
+    body.style.color = "#111";
+  }
+}
+
+render();
+</script>
+
+<!-- NANTI TARUH KODE ADSENSE DI SINI -->
+
+</body>
+</html>
